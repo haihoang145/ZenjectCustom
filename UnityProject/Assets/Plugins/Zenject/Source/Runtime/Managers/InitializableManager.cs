@@ -43,10 +43,7 @@ namespace Zenject
             }
         }
 
-        public void Add(IInitializable initializable)
-        {
-            Add(initializable, 0);
-        }
+        public void Add(IInitializable initializable) { Add(initializable, 0); }
 
         public void Add(IInitializable initializable, int priority)
         {
@@ -101,21 +98,23 @@ namespace Zenject
                         initializable.Initializable.GetType());
                 }
 
+#if !UNITY_WEBGL
                 await Task.Delay(1);
+#endif
             }
         }
 
         public class InitializableInfo
         {
             public IInitializable Initializable;
-            public int Priority;
+            public int            Priority;
 
             public InitializableInfo(
                 IInitializable initializable,
                 int priority)
             {
                 Initializable = initializable;
-                Priority = priority;
+                Priority      = priority;
             }
         }
     }
